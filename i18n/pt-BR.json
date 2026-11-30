@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "A grade de aspectos do mesmo mapa: todos os aspectos entre planetas, nodos, Lilith, a Parte da Fortuna e os ângulos, com o orbe a um toque.",
-    "from": "70557d2517"
+    "text": "A grade de aspectos do mesmo mapa: todos os aspectos entre planetas, nodos, Lilith, Selena, a Parte da Fortuna e os ângulos, com o orbe a um toque.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Cada posição ao minuto de arco, com a velocidade diária, as marcas de retrogradação e a casa de cada planeta.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

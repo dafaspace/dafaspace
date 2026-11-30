@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "Aynı haritanın açı tablosu: gezegenler, ay düğümleri, Lilith, Şans Noktası ve köşe noktaları arasındaki tüm açılar; orb değeri bir dokunuşla açılır.",
-    "from": "70557d2517"
+    "text": "Aynı haritanın açı tablosu: gezegenler, ay düğümleri, Lilith, Selena, Şans Noktası ve köşe noktaları arasındaki tüm açılar; orb değeri bir dokunuşla açılır.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Her konum yay dakikasına kadar, günlük hız, retro işaretleri ve her gezegenin evi ile.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

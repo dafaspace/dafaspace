@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "Das Aspektgitter desselben Horoskops: alle Aspekte zwischen Planeten, Mondknoten, Lilith, Glückspunkt und Achsen, der Orbis mit einem Tippen.",
-    "from": "70557d2517"
+    "text": "Das Aspektgitter desselben Horoskops: alle Aspekte zwischen Planeten, Mondknoten, Lilith, Selena, Glückspunkt und Achsen, der Orbis mit einem Tippen.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Jede Position auf die Bogenminute genau, mit Tagesgeschwindigkeit, Rückläufigkeitszeichen und dem Haus jedes Planeten.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

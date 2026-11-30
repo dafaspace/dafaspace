@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "La cuadrícula de aspectos de la misma carta: todos los aspectos entre planetas, nodos, Lilith, la Parte de la Fortuna y los ángulos, con el orbe a un toque.",
-    "from": "70557d2517"
+    "text": "La cuadrícula de aspectos de la misma carta: todos los aspectos entre planetas, nodos, Lilith, Selena, la Parte de la Fortuna y los ángulos, con el orbe a un toque.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Cada posición al minuto de arco, con la velocidad diaria, las marcas de retrogradación y la casa de cada planeta.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

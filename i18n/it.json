@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "La griglia degli aspetti dello stesso tema: tutti gli aspetti tra pianeti, nodi, Lilith, Parte di Fortuna e angoli, con l'orbe a un tocco.",
-    "from": "70557d2517"
+    "text": "La griglia degli aspetti dello stesso tema: tutti gli aspetti tra pianeti, nodi, Lilith, Selena, Parte di Fortuna e angoli, con l'orbe a un tocco.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Ogni posizione al minuto d'arco, con la velocità giornaliera, i segni di retrogradazione e la casa di ogni pianeta.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

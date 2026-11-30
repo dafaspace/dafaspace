@@ -220,7 +220,13 @@
     "from": "8f749e07cb"
   },
   "astrotrip.shot2": {
-    "text": "La grille des aspects du même thème : tous les aspects entre les planètes, les nœuds, Lilith, la Part de Fortune et les angles, l'orbe s'affichant d'un toucher.",
-    "from": "70557d2517"
+    "text": "La grille des aspects du même thème : tous les aspects entre les planètes, les nœuds, Lilith, Séléna, la Part de Fortune et les angles, l'orbe s'affichant d'un toucher.",
+    "from": "b1e5acb05a",
+    "by": "ai"
+  },
+  "astrotrip.shot3": {
+    "text": "Chaque position à la minute d'arc près, avec la vitesse journalière, les marques de rétrogradation et la maison de chaque planète.",
+    "from": "1844b1156d",
+    "by": "ai"
   }
 }

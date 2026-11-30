@@ -144,8 +144,12 @@
     "hash": "81a7c2a07d"
   },
   "astrotrip.shot2": {
-    "text": "The aspect grid of the same chart: every aspect between planets, nodes, Lilith, the Part of Fortune and the angles, with the orb a tap away.",
-    "hash": "70557d2517"
+    "text": "The aspect grid of the same chart: every aspect between the planets, nodes, Lilith, Selena, the Lot of Fortune and the angles, with the orb a tap away.",
+    "hash": "b1e5acb05a"
+  },
+  "astrotrip.shot3": {
+    "text": "Every position to the arc minute, with the daily speed, retrograde marks and the house of each planet.",
+    "hash": "1844b1156d"
   },
   "astrotrip.desc": {
     "text": "Precise astrological charts, with positions checked against NASA JPL Horizons. On the web a natal chart and everything about it is free; transits, progressions, directions, returns, synastry and tri-wheels open for a week with an access key. Runs entirely on your device: no server, no account, nothing leaves your phone. The Android version is in private testing; the iPhone version is being prepared.",
