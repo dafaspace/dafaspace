@@ -5,6 +5,11 @@
 // a key: data-t="key" translates the element's inner HTML, data-t-attr="attr:key,attr:key" its
 // attributes. Translations live in i18n/<code>.json as { key: { text, from } }, where "from" is
 // the hash of the English the text was made from, so a changed English line shows as stale.
+// Two optional fields record where a line came from (Dafa, 30 Nov 2026):
+//   "by": "ai", "dafa", or the translator's name
+//   "checked": { "reader": "<name>", "date": "YYYY-MM-DD", "of": "<hash of the text the reader saw>" }
+// A check counts only while "of" matches the current text and the line is not stale; any edit after
+// the reading makes it an old check. check prints, per language, how many lines a native reader has read.
 //
 //   node tools/i18n.mjs build   writes i18n/en.json, the I18N block in index.html, and <code>/index.html
 //                               for every language that has a translation file
@@ -132,12 +137,19 @@ export function build() {
 
 export function checkSiteLanguages() {
   const source = read('index.html'), en = english(source), have = translations(), live = [LANGS[0], ...have];
-  const r = { stale: {}, missing: {}, untranslated: [], outdated: [], appsAhead: [], unreadable: [] };
+  const r = { native: {}, stale: {}, missing: {}, untranslated: [], outdated: [], appsAhead: [], unreadable: [] };
   for (const l of have) {
     const stale = [], missing = [];
     for (const [k, v] of Object.entries(en)) {
       if (!l.dict[k]) missing.push(k); else if (l.dict[k].from !== hash(v)) stale.push(k);
     }
+    let read = 0, old = 0;
+    for (const [k, v] of Object.entries(en)) {
+      const t = l.dict[k], c = t?.checked;
+      if (!c) continue;
+      if (c.of === hash(t.text) && t.from === hash(v)) read++; else old++;
+    }
+    r.native[l.code] = { read, old, total: Object.keys(en).length };
     if (stale.length) r.stale[l.code] = stale;
     if (missing.length) r.missing[l.code] = missing;
     const file = path.join(ROOT, l.code, 'index.html');
@@ -172,7 +184,9 @@ export function checkSiteLanguages() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
   const cmd = process.argv[2];
   if (cmd === 'build') console.log('built:', build().join(' '));
-  else if (cmd === 'check') { const r = checkSiteLanguages(); console.log(r.line); for (const k of ['stale', 'missing']) for (const [c, keys] of Object.entries(r[k])) console.log(`  ${c} ${k}: ${keys.join(', ')}`); process.exit(r.ok ? 0 : 1); }
+  else if (cmd === 'check') { const r = checkSiteLanguages(); console.log(r.line); for (const k of ['stale', 'missing']) for (const [c, keys] of Object.entries(r[k])) console.log(`  ${c} ${k}: ${keys.join(', ')}`);
+    console.log('native readers: ' + Object.entries(r.native).map(([c, n]) => `${c} ${Math.round(100 * n.read / n.total)}%${n.old ? ` (${n.old} old)` : ''}`).join(', '));
+    process.exit(r.ok ? 0 : 1); }
   else if (cmd === 'gate') {
     const r = checkSiteLanguages();
     if (!r.blocking) process.exit(0);

@@ -64,6 +64,13 @@ leave the rest unstaged and untouched.
 - A translation is `i18n/<code>.json`, shaped `{ "key": { "text": "...", "from": "<hash from en.json>" } }`.
   `offer.text` names the reader's own language ("Open this page in Russian?", written in Russian).
   App names stay untranslated.
+- **Where a line came from** (Dafa, 30 Nov 2026, from the AI brief of 28 Nov): two optional fields per key.
+  - `"by"`: `"ai"`, `"dafa"`, or the translator's name. Write it whenever a line is made or changed.
+  - `"checked": { "reader": "<name>", "date": "YYYY-MM-DD", "of": "<hash of the text read>" }`, written when a
+    native reader approves the line. The hash is the same 10-character sha1 as `from`, taken of the
+    translated text. Any later edit of the line, or of its English, makes the check old.
+  - `node tools/i18n.mjs check` prints, per language, the share of lines a native reader has read, and
+    how many checks are old. It never blocks a commit. Readers go into `_HQ/testers-contacts.csv`.
 - `node tools/i18n.mjs build` regenerates `en.json`, the `I18N` block in `index.html` (canonical,
   hreflang, `SITE_LANGS`), and `<code>/index.html` for every language with a translation file.
   **Run it after every edit of `index.html`** and commit its output with the edit.
