@@ -228,5 +228,35 @@
     "text": "Chaque position à la minute d'arc près, avec la vitesse journalière, les marques de rétrogradation et la maison de chaque planète.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "À propos - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, développeur indépendant, artiste visuel et sound designer, auteur des apps dafaspace : qui il est et comment le joindre.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "Et ensuite",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "Tous les projets",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "M’écrire",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Demander un code de testeur Underpicture",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

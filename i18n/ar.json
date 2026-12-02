@@ -228,5 +228,35 @@
     "text": "كل موضع بدقة الدقيقة القوسية، مع السرعة اليومية وعلامات التراجع وبيت كل كوكب.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "عني - Daniel Fainberg، dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg، مطوّر مستقل وفنان بصري ومصمم صوت يقف وراء تطبيقات dafaspace: من هو وكيف تتواصل معه.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "الخطوات التالية",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "كل المشاريع",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "راسلني",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "اطلب رمز مختبِر لـ Underpicture",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

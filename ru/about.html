@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" data-t-attr="content:about.description" content="Daniel Fainberg, инди-разработчик, медиахудожник и саунд-дизайнер, автор приложений dafaspace: кто он и как с ним связаться.">
+  <meta property="og:title" data-t-attr="content:about.title" content="Обо мне - Daniel Fainberg, dafaspace">
+  <meta property="og:description" data-t-attr="content:about.description" content="Daniel Fainberg, инди-разработчик, медиахудожник и саунд-дизайнер, автор приложений dafaspace: кто он и как с ним связаться.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dafaspace.com/ru/about">
+  <meta property="og:site_name" content="dafaspace">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://dafaspace.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="dafaspace">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0d1a">
+  <title data-t="about.title">Обо мне - Daniel Fainberg, dafaspace</title>
+  <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Japanese glyphs (Noto Sans JP, 120 slices) load only for a Japanese page or a Japanese browser,
+       whose language offer on / is written in Japanese. Every other page downloads nothing of it. -->
+  <script>
+    if (document.documentElement.lang === 'ja' || (navigator.languages || [navigator.language]).some(l => /^ja\b/i.test(l || ''))) {
+      document.write('<link rel="stylesheet" href="fonts/ja.css">');
+    }
+  </script>
+
+  <style>
+    /* Script partners for DM Sans, which has no Cyrillic, Georgian, Hebrew or Japanese (Tastebook,
+       approved by Dafa 3 Nov 2026, the same in Cinemail and Tunemail). Only the non-Latin files are
+       self-hosted, each with its unicode-range, so an English page downloads none of them.
+       Licences: fonts/OFL-*.txt. */
+    @font-face {
+      font-family: 'Geist';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(fonts/geist-cyrillic-ext-400-700.woff2) format('woff2');
+      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+    @font-face {
+      font-family: 'Geist';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(fonts/geist-cyrillic-400-700.woff2) format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Noto Sans Georgian';
+      font-style: normal;
+      font-weight: 400 700;
+      font-stretch: 62.5% 100%;
+      font-display: swap;
+      src: url(fonts/noto-sans-georgian-georgian-400-700.woff2) format('woff2');
+      unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Hebrew';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(fonts/ibm-plex-sans-hebrew-hebrew-400.woff2) format('woff2');
+      unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Hebrew';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(fonts/ibm-plex-sans-hebrew-hebrew-700.woff2) format('woff2');
+      unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+    }
+    @font-face {
+      font-family: 'Noto Sans Arabic';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(fonts/noto-sans-arabic-arabic-400.woff2) format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EEFF;
+    }
+    @font-face {
+      font-family: 'Noto Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(fonts/noto-sans-arabic-arabic-700.woff2) format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EEFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #0d0d1a;
+      --text: #e8e8ee;
+      --muted: #8a8a96;
+      --accent: #D96512;
+      --border: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.025);
+      --card-hover: rgba(255,255,255,0.045);
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', 'Geist', 'Noto Sans Georgian', 'IBM Plex Sans Hebrew', 'Noto Sans Arabic', 'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 56px 24px 60px;
+    }
+
+    header, main, footer {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* Header */
+    .logo {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      margin-bottom: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+
+    /* Header row: the logo, and the language pill when the site has more than one language.
+       The pill is Underpicture's (app/index.html, .lang-slot / select.lang), lifted whole:
+       a native select, so a phone opens its own picker, with the chevron drawn here because
+       the browser's own arrow cannot be placed. */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+    .top .logo { margin-bottom: 0; }
+    .lang-slot { position: relative; display: inline-flex; }
+    .lang-slot[hidden] { display: none; }
+    .lang-slot::after { content: ""; position: absolute; inset-inline-end: 12px; top: 50%; width: 12px; height: 12px;
+      transform: translateY(-50%); pointer-events: none; background: var(--muted);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    select.lang { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--border);
+      border-radius: 999px; padding-block: .5em; padding-inline: .9em 2.2em; min-height: 44px; max-width: 12em; cursor: pointer;
+      -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+    select.lang:hover { color: var(--text); }
+    /* The browser shapes every language name in the pill, so with the full stack each page would fetch
+       every partner file just for them. The pill carries only the partner of the page's own language;
+       the other names fall to the system font, and the open list is drawn by the system anyway. */
+    select.lang { font-family: 'DM Sans', system-ui, sans-serif; line-height: 1; }
+    :lang(ru) select.lang, :lang(uk) select.lang { font-family: 'DM Sans', 'Geist', system-ui, sans-serif; }
+    :lang(ka) select.lang { font-family: 'DM Sans', 'Noto Sans Georgian', system-ui, sans-serif; }
+    :lang(he) select.lang { font-family: 'DM Sans', 'IBM Plex Sans Hebrew', system-ui, sans-serif; }
+    :lang(ar) select.lang { font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, sans-serif; }
+    :lang(ja) select.lang { font-family: 'DM Sans', 'Noto Sans JP', system-ui, sans-serif; }
+
+    /* The language offer, on "/" only: a quiet line in the reader's own language, never a redirect */
+    .lang-offer { display: flex; align-items: center; gap: 12px; margin: -20px 0 28px;
+      font-size: 14px; color: var(--muted); line-height: 1.4; }
+    .lang-offer-text { flex: 0 1 auto; min-width: 0; }
+    .lang-offer[hidden] { display: none; }
+    .lang-offer button {
+      display: inline-flex; align-items: center; justify-content: center;
+      font: inherit; line-height: 1; min-height: 44px; padding: 0 .6em;
+      background: none; border: 0; color: var(--text); cursor: pointer;
+      -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+      text-box: trim-both cap alphabetic;
+    }
+    .lang-offer .lang-offer-go { flex: none; padding: 0; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.25);
+      text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .lang-offer .lang-offer-close { flex: none; color: var(--muted); min-width: 44px; margin-inline-start: auto; }
+
+    /* Japanese: no line may open with a small kana or a closing mark */
+    :lang(ja) { line-break: strict; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+    .tagline {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.55;
+    }
+
+    /* About paragraphs */
+    .bio p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+    .bio a:hover { border-color: var(--accent); }
+    /* The rest of the bio folds away, so the first projects fit on a phone screen */
+    .bio details { margin-top: 4px; }
+    .bio summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 14px;
+      line-height: 1;
+      text-box: trim-both cap alphabetic;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bio summary::-webkit-details-marker { display: none; }
+    .bio summary:hover { color: var(--text); }
+    .bio summary svg { transition: transform 0.2s ease; }
+    .bio details[open] summary svg { transform: rotate(180deg); }
+    .bio details[open] summary { margin-bottom: 8px; }
+    .bio summary .less, .bio details[open] summary .more { display: none; }
+    .bio details[open] summary .less { display: inline; }
+
+    /* Section */
+    section { margin-top: 44px; }
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    /* Headings in the script partners: bold, and Georgian on its condensed width (family rule). */
+    :lang(ka) h2, :lang(he) h2, :lang(ja) h2 { font-weight: 700; }
+    :lang(ka) h2 { font-stretch: 62.5%; }
+    /* Arabic letters join: tracking breaks the joins, and the script has no capitals */
+    :lang(ar) h2 { font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+    /* Project card */
+    .project {
+      /* Flex column so the name can be read before the picture, without
+         reordering the markup. */
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s ease, transform 0.2s ease;
+      margin-bottom: 14px;
+    }
+    .project:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .project-head {
+      display: flex;
+      flex-wrap: wrap;                  /* a translated badge can be twice as long as the English */
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .project-logo {
+      font-size: 17px;
+      line-height: 1.6;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .project-logo, .project-logo span { color: var(--text); }
+    .project-status {
+      white-space: nowrap;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .project-note {
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    /* Non-clickable card, for work with nothing public to link to yet */
+    .project--static { cursor: default; }
+    .project--static:hover { background: var(--card); transform: none; }
+
+    /* Reading order inside a card: name first, then the picture, then the
+       words. Set here rather than in the markup so the source stays plain. */
+    .project-head  { order: 1; }
+    .project-shot,
+    .project-shots,
+    .project > a   { order: 2; }
+    .project-desc  { order: 3; }
+    .project-note  { order: 4; }
+
+    /* Screenshot. Height-capped so a card stays scannable: nine full-height
+       captures made the page a very long scroll. Shown whole, never cropped -
+       cropping cut off the parts of an interface that say what the app does. */
+    .project-shot {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 300px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 0 auto 16px;
+      background: rgba(0,0,0,0.25);
+      object-fit: contain;
+    }
+    .project > a { text-decoration: none; }
+
+    /* Frames that only make sense together, in one row. */
+    .project-shots {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .project-shots .project-shot {
+      margin: 0;
+      min-width: 0;
+      max-height: 300px;
+    }
+    /* Stacked frames, for wide captures that would be unreadable side by side. */
+    .project-shots--stack { flex-direction: column; align-items: center; }
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: -8px 0 18px;
+      line-height: 1.55;
+    }
+
+    /* Freshness badge. Hidden by default; the weekly script turns on only the
+       projects that actually moved, by writing selectors into the block below.
+       Deliberately NOT a "last updated" date: a finished, stable app would then
+       look abandoned, while an absent badge claims nothing at all. */
+    .fresh {
+      display: none;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 3px 9px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* Connect / Support links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .links a, .links button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.15s ease;
+      border-bottom: 1px solid var(--border);
+    }
+    .links button {
+      width: 100%; font: inherit; font-size: 15px; line-height: inherit; text-align: start; cursor: pointer;
+      background: none; border-width: 0 0 1px; border-style: solid; border-color: var(--border);
+      -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+    }
+    .links a:last-child { border-bottom: none; }
+    .links a:hover, .links button:hover { background: var(--card-hover); }
+    .links .label { display: flex; align-items: center; gap: 12px; }
+    .links .label-icon {
+      width: 18px; height: 18px;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      color: var(--muted);
+    }
+    .links .arrow {
+      display: inline-flex;
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .links a:hover .arrow, .links button:hover .arrow { transform: translateX(2px); color: var(--text); }
+    /* Right to left, the arrow points the way the row reads */
+    [dir="rtl"] .links .arrow { transform: scaleX(-1); }
+    [dir="rtl"] .links a:hover .arrow, [dir="rtl"] .links button:hover .arrow { transform: scaleX(-1) translateX(2px); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    footer .heart { display: inline-block; width: 13px; height: 13px; vertical-align: -1px; background: var(--accent);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 0L5 15c-1.5-1.5-3-3.2-3-5.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 0L5 15c-1.5-1.5-3-3.2-3-5.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--text); border-color: var(--text); }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      body { padding: 48px 20px 40px; }
+      .top { margin-bottom: 44px; }
+      .tagline { font-size: 16px; }
+      section { margin-top: 44px; }
+    }
+  </style>
+
+  <style>
+    /* About page: the bio unfolded, then one quiet row of next steps */
+    .about .hero { gap: 20px; margin-bottom: 20px; }
+    .about .avatar { width: 88px; height: 88px; }
+    .about .tagline { margin-bottom: 28px; }
+    .about .bio p { font-size: 16px; margin-bottom: 16px; }
+    .next { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 40px; }
+    .about ~ footer { margin-top: 48px; }
+    .next a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted);
+      text-decoration: none; transition: color 0.15s ease; }
+    .next a:hover { color: var(--text); }
+    .next a span { border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .next a:hover span { border-color: var(--accent); }
+</style>
+
+  <!-- Generated from index.html and tools/about-page.html by tools/i18n.mjs. Edit those and i18n/ru.json, not this file. -->
+  <!-- I18N:START - written by tools/i18n.mjs build. Do not hand-edit inside. -->
+  <link rel="canonical" href="https://dafaspace.com/ru/about">
+  <link rel="alternate" hreflang="en" href="https://dafaspace.com/about">
+  <link rel="alternate" hreflang="ru" href="https://dafaspace.com/ru/about">
+  <link rel="alternate" hreflang="uk" href="https://dafaspace.com/uk/about">
+  <link rel="alternate" hreflang="ka" href="https://dafaspace.com/ka/about">
+  <link rel="alternate" hreflang="es" href="https://dafaspace.com/es/about">
+  <link rel="alternate" hreflang="pt-BR" href="https://dafaspace.com/pt-BR/about">
+  <link rel="alternate" hreflang="fr" href="https://dafaspace.com/fr/about">
+  <link rel="alternate" hreflang="de" href="https://dafaspace.com/de/about">
+  <link rel="alternate" hreflang="it" href="https://dafaspace.com/it/about">
+  <link rel="alternate" hreflang="tr" href="https://dafaspace.com/tr/about">
+  <link rel="alternate" hreflang="ja" href="https://dafaspace.com/ja/about">
+  <link rel="alternate" hreflang="he" href="https://dafaspace.com/he/about">
+  <link rel="alternate" hreflang="ar" href="https://dafaspace.com/ar/about">
+  <link rel="alternate" hreflang="x-default" href="https://dafaspace.com/about">
+  <script>window.SITE_LANGS = [{"code":"en","name":"English","dir":"ltr","path":"/about"},{"code":"ru","name":"Русский","dir":"ltr","path":"/ru/about","offer":{"text":"Открыть эту страницу на русском?","yes":"Открыть","close":"Закрыть"}},{"code":"uk","name":"Українська","dir":"ltr","path":"/uk/about","offer":{"text":"Відкрити цю сторінку українською?","yes":"Відкрити","close":"Закрити"}},{"code":"ka","name":"ქართული","dir":"ltr","path":"/ka/about","offer":{"text":"გავხსნა ეს გვერდი ქართულად?","yes":"გახსნა","close":"დახურვა"}},{"code":"es","name":"Español","dir":"ltr","path":"/es/about","offer":{"text":"¿Abrir esta página en español?","yes":"Abrir","close":"Cerrar"}},{"code":"pt-BR","name":"Português (Brasil)","dir":"ltr","path":"/pt-BR/about","offer":{"text":"Abrir esta página em português?","yes":"Abrir","close":"Fechar"}},{"code":"fr","name":"Français","dir":"ltr","path":"/fr/about","offer":{"text":"Ouvrir cette page en français ?","yes":"Ouvrir","close":"Fermer"}},{"code":"de","name":"Deutsch","dir":"ltr","path":"/de/about","offer":{"text":"Diese Seite auf Deutsch öffnen?","yes":"Öffnen","close":"Schließen"}},{"code":"it","name":"Italiano","dir":"ltr","path":"/it/about","offer":{"text":"Aprire questa pagina in italiano?","yes":"Apri","close":"Chiudi"}},{"code":"tr","name":"Türkçe","dir":"ltr","path":"/tr/about","offer":{"text":"Bu sayfa Türkçe açılsın mı?","yes":"Aç","close":"Kapat"}},{"code":"ja","name":"日本語","dir":"ltr","path":"/ja/about","offer":{"text":"このページを日本語で開きますか？","yes":"開く","close":"閉じる"}},{"code":"he","name":"עברית","dir":"rtl","path":"/he/about","offer":{"text":"לפתוח את הדף הזה בעברית?","yes":"פתיחה","close":"סגירה"}},{"code":"ar","name":"العربية","dir":"rtl","path":"/ar/about","offer":{"text":"هل تريد فتح هذه الصفحة بالعربية؟","yes":"فتح","close":"إغلاق"}}]</script>
+  <!-- I18N:END -->
+
+  <!-- FRESH:START - written weekly by _portfolio/site-weekly.mjs. Do not hand-edit
+       inside; edit the badge style above, or the script, instead. -->
+  <style id="fresh-rules">
+#p-cinemail .fresh,
+#p-underpicture .fresh,
+#p-fifths .fresh,
+#p-scoreweaver .fresh { display: inline-flex }
+  </style>
+  <!-- FRESH:END -->
+</head>
+<body>
+  <header class="top">
+    <div class="logo"><span id="logo"></span></div>
+    <span class="lang-slot" hidden data-label="Язык" data-t-attr="data-label:lang.label"></span>
+  </header>
+
+  <main class="about">
+    <div class="lang-offer" hidden>
+      <span class="lang-offer-text" data-t="offer.text">Открыть эту страницу на русском?</span>
+      <button type="button" class="lang-offer-go" data-t="offer.yes">Открыть</button>
+      <button type="button" class="lang-offer-close" aria-label="Закрыть" data-t-attr="aria-label:offer.close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div class="hero">
+      <img class="avatar" src="photo.webp" alt="" width="88" height="88">
+      <h1>Daniel Fainberg</h1>
+    </div>
+    <p class="tagline" data-t="tagline">Я делаю небольшие приложения для того, что люблю: для кино, музыки и повседневной жизни.</p>
+
+    <div class="bio">
+      <p data-t="bio.background">Я пришёл из визуального мира: фотография, видеосъёмка, видеоарт для театральных постановок. Много лет я с любопытством наблюдаю, как изображение, звук и ритм передают человеческий опыт, эмоции и чувства.</p>
+      <p data-t="bio.youtube">Уже пять лет я работаю саунд-дизайнером и музыкальным редактором YouTube-канала, который за это время вырос до 27 миллионов подписчиков.</p>
+      <p data-t="bio.study">Сейчас я в магистратуре Arts University Bournemouth по программе <strong>MA Professional Media Composition</strong>: учусь писать музыку для кино.</p>
+      <p data-t="bio.dafaspace">Под именем <strong>dafaspace</strong> я делаю приложения, которыми хотел бы пользоваться сам, и действительно пользуюсь ими каждый день. Я искренне радуюсь, когда вижу, что мои приложения делают чью-то жизнь чуть проще или веселее. Я верю в людей и в настоящее человеческое общение, поэтому ничто не трогает меня так, как момент, когда близкие по духу люди находят друг друга и случается это маленькое чудо живой встречи.</p>
+      <p data-t="bio.contact">Вопросы о приложениях или идея для совместной работы? Пишите на <a href="mailto:hello@dafaspace.com">hello@dafaspace.com</a>. Я читаю каждое письмо.</p>
+    </div>
+
+    <nav class="next" aria-label="Что дальше" data-t-attr="aria-label:about.next">
+      <a href="ru/" data-home><span data-t="about.projects">Все проекты</span></a>
+      <a href="mailto:hello@dafaspace.com"><span data-t="about.write">Написать мне</span></a>
+      <a href="mailto:hello@underpicture.com"><span data-t="about.tester">Попросить код тестировщика Underpicture</span></a>
+    </nav>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> dafaspace. <span data-t="footer.made">Сделано с <i class="heart" aria-hidden="true"></i> для людей.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const USDT_ADDRESS = "TJ5kerJVe92YZDpqoyEKPqix2MWMmsr5bk", USDT_LABEL = "USDT (TRC20)";
+
+    function copyUSDT(e) {
+      e.preventDefault();
+      const link = e.currentTarget;
+      navigator.clipboard.writeText(USDT_ADDRESS).then(() => {
+        const lbl = document.getElementById('usdt-label');
+        lbl.textContent = link.dataset.copied + ": " + USDT_ADDRESS.slice(0, 6) + "…" + USDT_ADDRESS.slice(-4);
+        document.getElementById('usdt-status').textContent = link.dataset.copied;
+        clearTimeout(copyUSDT.t);
+        copyUSDT.t = setTimeout(() => { lbl.textContent = USDT_LABEL; document.getElementById('usdt-status').textContent = ''; }, 2500);
+      }).catch(() => {
+        prompt(link.dataset.prompt, USDT_ADDRESS);
+      });
+    }
+  </script>
+  <script>
+    // Languages (see CLAUDE.md, Languages). SITE_LANGS is written by tools/i18n.mjs into the
+    // I18N block above: every language that has a page, with its name, path and offer words.
+    (function () {
+      const L = window.SITE_LANGS || [], here = document.documentElement.lang;
+      if (L.length < 2) return;
+      const slot = document.querySelector('.lang-slot');
+      const sel = document.createElement('select');
+      sel.className = 'lang';
+      sel.setAttribute('aria-label', slot.dataset.label);
+      sel.innerHTML = L.map(l => `<option value="${l.code}" lang="${l.code}" dir="${l.dir}">${l.name}</option>`).join('');
+      sel.value = here;
+      sel.autocomplete = 'off';
+      // Back to this page from another language: the browser restores the old choice, so set it again
+      addEventListener('pageshow', () => { sel.value = here; });
+      sel.addEventListener('change', () => {
+        try { localStorage.setItem('dafaspace:lang', sel.value); } catch {}
+        location.href = L.find(l => l.code === sel.value).path;
+      });
+      slot.appendChild(sel);
+      slot.hidden = false;
+
+      // "/" is always English. A reader whose language we have gets one quiet offer, in that
+      // language, once: shown, it is not shown again for that language (Dafa, 9 Nov 2026).
+      // A choice made in the pill, English included, is remembered and respected.
+      if (here !== 'en') return;
+      let saved = null, shown = null;
+      try { saved = localStorage.getItem('dafaspace:lang'); shown = localStorage.getItem('dafaspace:offer-shown'); } catch {}
+      if (saved === 'en') return;
+      const find = code => L.find(l => l.code === code);
+      let pick = saved && find(saved);
+      if (!pick) for (const raw of navigator.languages || [navigator.language || 'en']) {
+        const l = raw.toLowerCase();
+        const base = l.split('-')[0];
+        pick = find(base === 'pt' ? 'pt-BR' : base === 'iw' ? 'he' : base);
+        if (pick) break;
+      }
+      if (!pick || pick.code === 'en' || shown === pick.code || !pick.offer) return;
+      try { localStorage.setItem('dafaspace:offer-shown', pick.code); } catch {}
+      const bar = document.querySelector('.lang-offer');
+      bar.lang = pick.code; bar.dir = pick.dir;
+      bar.querySelector('.lang-offer-text').textContent = pick.offer.text;
+      bar.querySelector('.lang-offer-go').textContent = pick.offer.yes;
+      bar.querySelector('.lang-offer-close').setAttribute('aria-label', pick.offer.close);
+      bar.querySelector('.lang-offer-go').addEventListener('click', () => {
+        try { localStorage.setItem('dafaspace:lang', pick.code); } catch {}
+        location.href = pick.path;
+      });
+      bar.querySelector('.lang-offer-close').addEventListener('click', () => { bar.hidden = true; });
+      bar.hidden = false;
+    })();
+  </script>
+  <script src="logo-anim.js"></script>
+  <script>dafaspaceLogo(document.getElementById('logo'), { height: 31, word: 'logo-word.svg' })</script>
+</body>
+</html>

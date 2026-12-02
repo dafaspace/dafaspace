@@ -228,5 +228,35 @@
     "text": "כל מיקום בדיוק של דקת קשת, עם המהירות היומית, סימוני הנסיגה והבית של כל כוכב לכת.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "עליי - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, מפתח עצמאי, אמן חזותי ומעצב סאונד שמאחורי האפליקציות של dafaspace: מי הוא ואיך ליצור איתו קשר.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "הצעדים הבאים",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "כל הפרויקטים",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "כתבו לי",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "בקשו קוד בודק ל-Underpicture",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

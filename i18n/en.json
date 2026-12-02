@@ -222,5 +222,29 @@
   "footer.made": {
     "text": "Made with <i class=\"heart\" aria-hidden=\"true\"></i> for the human experience.",
     "hash": "8f749e07cb"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, the indie developer, visual artist and sound designer behind the dafaspace apps: who he is and how to reach him.",
+    "hash": "17c0544a84"
+  },
+  "about.title": {
+    "text": "About Daniel Fainberg - dafaspace",
+    "hash": "e4c0a8f320"
+  },
+  "about.next": {
+    "text": "Next steps",
+    "hash": "11fc14203d"
+  },
+  "about.projects": {
+    "text": "All projects",
+    "hash": "403b21693e"
+  },
+  "about.write": {
+    "text": "Write to me",
+    "hash": "2efd15e4d2"
+  },
+  "about.tester": {
+    "text": "Ask for an Underpicture tester code",
+    "hash": "70f4524f96"
   }
 }

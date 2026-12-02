@@ -1,0 +1,43 @@
+<!-- The source of dafaspace.com/about, not a page of its own: tools/i18n.mjs build reads the title, the
+     description, the style and the main column from here, takes everything else from index.html, and
+     writes about.html and <code>/about.html. The bio, the tagline and the language offer come from
+     index.html in place of the three markers, so they stay the same text as "More about me".
+     Every app links here ("Made by dafaspace", root CLAUDE.md): the address /about never changes. -->
+
+<title data-t="about.title">About Daniel Fainberg - dafaspace</title>
+<meta name="description" data-t-attr="content:about.description" content="Daniel Fainberg, the indie developer, visual artist and sound designer behind the dafaspace apps: who he is and how to reach him.">
+
+<style>
+    /* About page: the bio unfolded, then one quiet row of next steps */
+    .about .hero { gap: 20px; margin-bottom: 20px; }
+    .about .avatar { width: 88px; height: 88px; }
+    .about .tagline { margin-bottom: 28px; }
+    .about .bio p { font-size: 16px; margin-bottom: 16px; }
+    .next { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 40px; }
+    .about ~ footer { margin-top: 48px; }
+    .next a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted);
+      text-decoration: none; transition: color 0.15s ease; }
+    .next a:hover { color: var(--text); }
+    .next a span { border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .next a:hover span { border-color: var(--accent); }
+</style>
+
+<main class="about">
+    <!-- OFFER -->
+
+    <div class="hero">
+      <img class="avatar" src="photo.webp" alt="" width="88" height="88">
+      <h1>Daniel Fainberg</h1>
+    </div>
+    <!-- TAGLINE -->
+
+    <div class="bio">
+      <!-- BIO -->
+    </div>
+
+    <nav class="next" aria-label="Next steps" data-t-attr="aria-label:about.next">
+      <a href="./" data-home><span data-t="about.projects">All projects</span></a>
+      <a href="mailto:hello@dafaspace.com"><span data-t="about.write">Write to me</span></a>
+      <a href="mailto:hello@underpicture.com"><span data-t="about.tester">Ask for an Underpicture tester code</span></a>
+    </nav>
+  </main>

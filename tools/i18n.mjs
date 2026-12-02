@@ -11,8 +11,14 @@
 // A check counts only while "of" matches the current text and the line is not stale; any edit after
 // the reading makes it an old check. check prints, per language, how many lines a native reader has read.
 //
-//   node tools/i18n.mjs build   writes i18n/en.json, the I18N block in index.html, and <code>/index.html
-//                               for every language that has a translation file
+// about.html (dafaspace.com/about, the address every app's "Made by dafaspace" links to, Dafa 2 Dec 2026)
+// is generated, never edited: index.html gives it the head, header, footer, scripts, the language offer,
+// the tagline and the bio paragraphs, so the bio cannot drift from "More about me"; tools/about-page.html
+// gives it the title, the description, its own CSS and the main column around those pieces.
+//
+//   node tools/i18n.mjs build   writes i18n/en.json, the I18N block in index.html, about.html, and
+//                               <code>/index.html and <code>/about.html for every language that has a
+//                               translation file
 //   node tools/i18n.mjs gate    the pre-commit hook's test: exits 1 only when a translation or a page is behind
 //   node tools/i18n.mjs check   reports stale and missing texts, out-of-date pages, and languages an
 //                               app has but the site lacks; exits 1 when anything needs doing
@@ -89,15 +95,57 @@ const translations = () => LANGS.filter(l => l.code !== 'en' && fs.existsSync(pa
 // og:locale wants language_TERRITORY; Facebook names Arabic ar_AR
 const OG_LOCALE = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA', ka: 'ka_GE', es: 'es_ES', 'pt-BR': 'pt_BR', fr: 'fr_FR', de: 'de_DE',
   it: 'it_IT', tr: 'tr_TR', ja: 'ja_JP', he: 'he_IL', ar: 'ar_AR' };
-const pathOf = code => code === 'en' ? '/' : `/${code}/`;
+const PAGES = ['index', 'about'];
+const pathOf = (code, page = 'index') => (code === 'en' ? '/' : `/${code}/`) + (page === 'index' ? '' : page);
+const fileOf = (code, page) => path.join(ROOT, code === 'en' ? '' : code, `${page}.html`);
 
-function block(code, live, en) {
-  const site = live.map(l => ({ code: l.code, name: l.name, dir: l.dir, path: pathOf(l.code),
+// The about page's English source, assembled from index.html and tools/about-page.html (see the top).
+function aboutSource(index) {
+  const f = read('tools/about-page.html');
+  const pick = (re, s, what) => { const m = re.exec(s); if (!m) throw new Error(`about page: no ${what}`); return m[0]; };
+  const bio = pick(/<div class="bio">[\s\S]*?<\/div>/, index, 'bio in index.html').match(/<p data-t="bio\.[^"]*">[\s\S]*?<\/p>/g);
+  if (!bio?.length) throw new Error('about page: no bio paragraphs in index.html');
+  const offer = pick(/<div class="lang-offer"[\s\S]*?<\/div>/, index, 'language offer in index.html');
+  const tagline = pick(/<p class="tagline"[\s\S]*?<\/p>/, index, 'tagline in index.html');
+  const title = pick(/<title[^>]*>[^<]*<\/title>/, f, 'title');
+  const titleText = />([^<]*)</.exec(title)[1];
+  const desc = pick(/<meta name="description"[^>]*>/, f, 'meta description');
+  const descText = /content="([^"]*)"/.exec(desc)[1];
+  const style = pick(/<style>[\s\S]*?<\/style>/, f, 'style');
+  const main = pick(/<main[\s\S]*?<\/main>/, f, 'main')
+    .replace('<!-- OFFER -->', () => offer).replace('<!-- TAGLINE -->', () => tagline)
+    .replace('<!-- BIO -->', () => bio.join('\n      '));
+  const swap = (s, re, to) => { if (!re.test(s)) throw new Error(`about page: index.html has no ${re}`); return s.replace(re, () => to); };
+  let html = index;
+  html = swap(html, /<title[^>]*>[^<]*<\/title>/, title);
+  html = swap(html, /<meta name="description"[^>]*>/, desc);
+  html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" data-t-attr="content:about.title" content="${titleText}">`);
+  html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" data-t-attr="content:about.description" content="${descText}">`);
+  html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${SITE}/about">`);
+  html = swap(html, /<main>[\s\S]*<\/main>/, main);
+  html = swap(html, /\n  <!-- I18N:START/, `\n  ${style}\n\n  <!-- I18N:START`);
+  return html;
+}
+
+const sourcesOf = index => ({ index, about: aboutSource(index) });
+
+// Every key of every page; a key shared by two pages must have the same English on both.
+function englishAll(sources) {
+  const en = {};
+  for (const [page, html] of Object.entries(sources)) for (const [k, v] of Object.entries(english(html))) {
+    if (k in en && en[k] !== v) throw new Error(`key ${k} has two different English texts (${page})`);
+    en[k] = v;
+  }
+  return en;
+}
+
+function block(code, live, page) {
+  const site = live.map(l => ({ code: l.code, name: l.name, dir: l.dir, path: pathOf(l.code, page),
     ...(l.dict ? { offer: { text: l.dict['offer.text']?.text, yes: l.dict['offer.yes']?.text, close: l.dict['offer.close']?.text } } : {}) }));
-  const lines = [`<link rel="canonical" href="${SITE}${pathOf(code)}">`];
+  const lines = [`<link rel="canonical" href="${SITE}${pathOf(code, page)}">`];
   if (live.length > 1) {
-    for (const l of live) lines.push(`<link rel="alternate" hreflang="${l.code}" href="${SITE}${pathOf(l.code)}">`);
-    lines.push(`<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
+    for (const l of live) lines.push(`<link rel="alternate" hreflang="${l.code}" href="${SITE}${pathOf(l.code, page)}">`);
+    lines.push(`<link rel="alternate" hreflang="x-default" href="${SITE}${pathOf('en', page)}">`);
   }
   lines.push(`<script>window.SITE_LANGS = ${JSON.stringify(site)}</script>`);
   return lines.map(l => '  ' + l).join('\n');
@@ -105,8 +153,9 @@ function block(code, live, en) {
 
 const setBlock = (html, inner) => html.replace(/(<!-- I18N:START[^\n]*-->\n)[\s\S]*?[ \t]*(<!-- I18N:END -->)/, (m, a, b) => a + inner + '\n  ' + b);
 
-function render(source, lang, live, en) {
+function render(source, lang, live, page = 'index') {
   let html = source;
+  const made = page === 'index' ? 'index.html' : `index.html and tools/${page}-page.html`;
   if (lang.dict) {
     for (const s of spans(source).reverse()) {
       const t = lang.dict[s.key];
@@ -115,28 +164,32 @@ function render(source, lang, live, en) {
     }
     html = html.replace('<html lang="en">', `<html lang="${lang.code}"${lang.dir === 'rtl' ? ' dir="rtl"' : ''}>`)
                .replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="../">')
-               .replace(`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${SITE}${pathOf(lang.code)}">`)
+               .replace(/<meta property="og:url" content="[^"]*">/, () => `<meta property="og:url" content="${SITE}${pathOf(lang.code, page)}">`)
+               // a link home: with <base href="../"> it must name the language folder
+               .replaceAll('href="./" data-home', `href="${lang.code}/" data-home`)
                .replace('<meta property="og:locale" content="en_US">', `<meta property="og:locale" content="${OG_LOCALE[lang.code]}">`)
-               .replace('<!-- I18N:START', `<!-- Generated from index.html by tools/i18n.mjs. Edit index.html and i18n/${lang.code}.json, not this file. -->\n  <!-- I18N:START`);
+               .replace('<!-- I18N:START', `<!-- Generated from ${made} by tools/i18n.mjs. Edit ${page === 'index' ? 'index.html' : 'those'} and i18n/${lang.code}.json, not this file. -->\n  <!-- I18N:START`);
+  } else if (page !== 'index') {
+    html = html.replace('<!-- I18N:START', `<!-- Generated from ${made} by tools/i18n.mjs. Edit those, not this file. -->\n  <!-- I18N:START`);
   }
-  return setBlock(html, block(lang.code, live, en));
+  return setBlock(html, block(lang.code, live, page));
 }
 
 const enJson = en => JSON.stringify(Object.fromEntries(Object.entries(en).map(([k, v]) => [k, { text: v, hash: hash(v) }])), null, 2) + '\n';
 
 export function build() {
-  const source = read('index.html'), en = english(source), live = [LANGS[0], ...translations()];
+  const sources = sourcesOf(read('index.html')), en = englishAll(sources), live = [LANGS[0], ...translations()];
   fs.writeFileSync(path.join(ROOT, 'i18n/en.json'), enJson(en));
-  fs.writeFileSync(path.join(ROOT, 'index.html'), render(source, { ...LANGS[0] }, live, en));
-  for (const l of live.slice(1)) {
-    fs.mkdirSync(path.join(ROOT, l.code), { recursive: true });
-    fs.writeFileSync(path.join(ROOT, l.code, 'index.html'), render(source, l, live, en));
+  for (const l of live) {
+    if (l.code !== 'en') fs.mkdirSync(path.join(ROOT, l.code), { recursive: true });
+    for (const page of PAGES) fs.writeFileSync(fileOf(l.code, page), render(sources[page], l.code === 'en' ? { ...l } : l, live, page));
   }
   return live.map(l => l.code);
 }
 
 export function checkSiteLanguages() {
-  const source = read('index.html'), en = english(source), have = translations(), live = [LANGS[0], ...have];
+  const source = read('index.html'), sources = sourcesOf(source), en = englishAll(sources), have = translations(), live = [LANGS[0], ...have];
+  const behind = (l, page) => !fs.existsSync(fileOf(l.code, page)) || fs.readFileSync(fileOf(l.code, page), 'utf8') !== render(sources[page], l, live, page);
   const r = { native: {}, stale: {}, missing: {}, untranslated: [], outdated: [], appsAhead: [], unreadable: [] };
   for (const l of have) {
     const stale = [], missing = [];
@@ -152,10 +205,10 @@ export function checkSiteLanguages() {
     r.native[l.code] = { read, old, total: Object.keys(en).length };
     if (stale.length) r.stale[l.code] = stale;
     if (missing.length) r.missing[l.code] = missing;
-    const file = path.join(ROOT, l.code, 'index.html');
-    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== render(source, l, live, en)) r.outdated.push(l.code);
+    for (const page of PAGES) if (behind(l, page)) r.outdated.push(page === 'index' ? l.code : `${l.code}/${page}`);
   }
-  if (render(source, { ...LANGS[0] }, live, en) !== source || !fs.existsSync(path.join(ROOT, 'i18n/en.json')) || read('i18n/en.json') !== enJson(en)) r.outdated.unshift('en');
+  if (behind({ ...LANGS[0] }, 'index') || !fs.existsSync(path.join(ROOT, 'i18n/en.json')) || read('i18n/en.json') !== enJson(en)) r.outdated.unshift('en');
+  if (behind({ ...LANGS[0] }, 'about')) r.outdated.splice(r.outdated[0] === 'en' ? 1 : 0, 0, 'about');
   r.untranslated = LANGS.slice(1).filter(l => !have.some(h => h.code === l.code)).map(l => l.code);
   const site = new Set(LANGS.map(l => l.code));
   for (const s of APP_SOURCES) {

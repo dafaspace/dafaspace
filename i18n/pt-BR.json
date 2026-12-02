@@ -228,5 +228,35 @@
     "text": "Cada posição ao minuto de arco, com a velocidade diária, as marcas de retrogradação e a casa de cada planeta.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "Sobre mim - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, desenvolvedor independente, artista visual e designer de som por trás dos apps da dafaspace: quem ele é e como falar com ele.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "Próximos passos",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "Todos os projetos",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "Escreva para mim",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Peça um código de testador do Underpicture",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

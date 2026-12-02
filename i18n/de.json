@@ -228,5 +228,35 @@
     "text": "Jede Position auf die Bogenminute genau, mit Tagesgeschwindigkeit, Rückläufigkeitszeichen und dem Haus jedes Planeten.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "Über mich - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, unabhängiger Entwickler, Medienkünstler und Sounddesigner hinter den Apps von dafaspace: wer er ist und wie man ihn erreicht.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "Wie es weitergeht",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "Alle Projekte",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "Schreib mir",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Einen Testercode für Underpicture anfragen",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

@@ -228,5 +228,35 @@
     "text": "Ogni posizione al minuto d'arco, con la velocità giornaliera, i segni di retrogradazione e la casa di ogni pianeta.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "Chi sono - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, sviluppatore indipendente, artista visivo e sound designer dietro le app di dafaspace: chi è e come contattarlo.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "Prossimi passi",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "Tutti i progetti",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "Scrivimi",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Chiedi un codice tester di Underpicture",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

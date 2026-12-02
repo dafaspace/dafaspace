@@ -228,5 +228,35 @@
     "text": "Her konum yay dakikasına kadar, günlük hız, retro işaretleri ve her gezegenin evi ile.",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "Hakkımda - Daniel Fainberg, dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "Daniel Fainberg, dafaspace uygulamalarının arkasındaki bağımsız geliştirici, görsel sanatçı ve ses tasarımcısı: kim olduğu ve ona nasıl ulaşılacağı.",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "Sonraki adımlar",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "Tüm projeler",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "Bana yaz",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Underpicture test kodu iste",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }

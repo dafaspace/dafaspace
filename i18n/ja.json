@@ -228,5 +228,35 @@
     "text": "すべての位置を分単位で表示。日々の速度、逆行の印、各天体のハウスも。",
     "from": "1844b1156d",
     "by": "ai"
+  },
+  "about.title": {
+    "text": "プロフィール - Daniel Fainberg、dafaspace",
+    "from": "e4c0a8f320",
+    "by": "ai"
+  },
+  "about.description": {
+    "text": "dafaspace のアプリを作るインディー開発者、ビジュアルアーティスト、サウンドデザイナーの Daniel Fainberg。人となりと連絡先。",
+    "from": "17c0544a84",
+    "by": "ai"
+  },
+  "about.next": {
+    "text": "次のステップ",
+    "from": "11fc14203d",
+    "by": "ai"
+  },
+  "about.projects": {
+    "text": "すべてのプロジェクト",
+    "from": "403b21693e",
+    "by": "ai"
+  },
+  "about.write": {
+    "text": "メールを送る",
+    "from": "2efd15e4d2",
+    "by": "ai"
+  },
+  "about.tester": {
+    "text": "Underpicture のテスターコードをリクエスト",
+    "from": "70f4524f96",
+    "by": "ai"
   }
 }
